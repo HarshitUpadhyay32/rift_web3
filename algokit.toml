@@ -1,0 +1,32 @@
+[algokit]
+minimum_version = "2.0.0"
+
+[project]
+type = "contract"
+name = "proof-of-skill"
+contract_dir = "backend"
+artifacts_dir = "backend/artifacts"
+
+# AlgoKit will compile credential_contract.py to TEAL when you run:
+# algokit compile py backend/credential_contract.py
+
+[deploy]
+# Run with: algokit deploy testnet
+environment_secrets = [
+    "DEPLOYER_MNEMONIC",
+]
+
+[deploy.testnet]
+algod_url   = "https://testnet-api.algonode.cloud"
+indexer_url = "https://testnet-idx.algonode.cloud"
+
+[deploy.localnet]
+algod_url   = "http://localhost:4001"
+indexer_url = "http://localhost:8980"
+
+[generate]
+# Template generation config (future scaffolding)
+client_language = "typescript"
+
+
+

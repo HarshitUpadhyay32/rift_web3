@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.backends.legacy:build"
+
+[project]
+name = "proof-of-skill-contracts"
+version = "1.0.0"
+description = "Algorand SBT Credential Smart Contracts for ProofofSkill"
+requires-python = ">=3.12"
+dependencies = [
+    "algosdk>=2.7.0",
+    "algokit-utils>=3.0.0",
+    "algorand-python>=2.0.0",
+    "python-dotenv>=1.0.0",
+]
+
+[project.optional-dependencies]
+test = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+]
+
+[tool.pytest.ini_options]
+testpaths  = ["contracts"]
+asyncio_mode = "auto"

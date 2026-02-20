@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>ProofofSkill — Technical Whitepaper · RIFT 2026</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        :root {
+            --green: #00c47a;
+            --dark: #0d0d0d;
+            --card: #161616;
+            --border: #2a2a2a;
+            --text: #e8e8e8;
+            --muted: #777;
+            --accent: #00FFA3
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #fff;
+            color: #111;
+            line-height: 1.7;
+            font-size: 13px
+        }
+
+        /* ── Print layout ── */
+        @media print {
+            .no-print {
+                display: none
+            }
+
+            section {
+                page-break-inside: avoid
+            }
+
+            h2 {
+                page-break-before: always
+            }
+
+            h2.no-break {
+                page-break-before: auto
+            }
+        }
+
+        /* ── Cover ── */
+        .cover {
+            background: linear-gradient(135deg, #0d0d0d 0%, #0a1a12 100%);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 80px 80px;
+            position: relative;
+            overflow: hidden
+        }
+
+        .cover::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: linear-gradient(rgba(0, 255, 163, 0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 255, 163, 0.04) 1px, transparent 1px);
+            background-size: 50px 50px
+        }
+
+        .cover-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(0, 255, 163, 0.1);
+            border: 1px solid rgba(0, 255, 163, 0.25);
+            border-radius: 20px;
+            padding: 5px 14px;
+            font-size: 11px;
+            color: #00FFA3;
+            font-weight: 600;
+            letter-spacing: .04em;
+            margin-bottom: 24px
+        }
+
+        .cover h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 52px;
+            color: #fff;
+            line-height: 1.15;
+            margin-bottom: 16px
+        }
+
+        .cover h1 span {
+            color: #00FFA3
+        }
+
+        .cover-sub {
+            font-size: 16px;
+            color: #a0a0a0;
+            max-width: 540px;
+            margin-bottom: 40px;
+            line-height: 1.65
+        }
+
+        .cover-meta {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            margin-top: 48px;
+            padding-top: 32px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08)
+        }
+
+        .cover-meta-item .label {
+            font-size: 10px;
+            color: #555;
+            text-transform: uppercase;
+            letter-spacing: .06em;
+            margin-bottom: 4px
+        }
+
+        .cover-meta-item .val {
+            font-size: 14px;
+            color: #e8e8e8;
+            font-weight: 600
+        }
+
+        .glow {
+            position: absolute;
+            top: 10%;
+            right: 5%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(0, 255, 163, 0.07) 0%, transparent 70%);
+            pointer-events: none
+        }
+
+        /* ── Content ── */
+        .content {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 60px 40px
+        }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 26px;
+            color: #111;
+            margin: 56px 0 16px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #00c47a;
+            display: flex;
+            align-items: center;
+            gap: 10px
+        }
+
+        h2 .num {
+            font-family: 'Inter', sans-serif;
+            font-size: 12px;
+            background: #00c47a;
+            color: #fff;
+            border-radius: 4px;
+            padding: 2px 8px;
+            font-weight: 700
+        }
+
+        h3 {
+            font-size: 15px;
+            color: #111;
+            font-weight: 700;
+            margin: 28px 0 8px
+        }
+
+        p {
+            color: #333;
+            margin-bottom: 12px;
+            font-size: 13px
+        }
+
+        /* ── Cards ── */
+        .card {
+            background: #f9f9f9;
+            border: 1px solid #e8e8e8;
+            border-radius: 10px;
+            padding: 18px 20px;
+            margin-bottom: 12px
+        }
+
+        .card-green {
+            background: #f0fdf6;
+            border-color: #b6f0d0
+        }
+
+        .card-red {
+            background: #fff5f5;
+            border-color: #fdc8c8
+        }
+
+        .card-blue {
+            background: #f0f4ff;
+            border-color: #c5d0f5
+        }
+
+        .card-yellow {
+            background: #fffbf0;
+            border-color: #f5e2a0
+        }
+
+        /* ── Grid ── */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 12px
+        }
+
+        /* ── Problem cards ── */
+        .problem {
+            border-left: 3px solid #00c47a;
+            padding: 10px 14px;
+            margin-bottom: 8px;
+            background: #f9fffe
+        }
+
+        .problem .pnum {
+            font-size: 10px;
+            font-weight: 700;
+            color: #00c47a;
+            text-transform: uppercase;
+            letter-spacing: .05em
+        }
+
+        .problem .ptitle {
+            font-weight: 700;
+            font-size: 13px;
+            color: #111;
+            margin: 2px 0
+        }
+
+        .problem .pscenario {
+            font-size: 11.5px;
+            color: #666;
+            font-style: italic;
+            margin-bottom: 4px
+        }
+
+        .problem .psolution {
+            font-size: 12px;
+            color: #333
+        }
+
+        /* ── Code ── */
+        pre {
+            background: #0d0d0d;
+            color: #00FFA3;
+            border-radius: 8px;
+            padding: 16px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            overflow-x: auto;
+            margin: 12px 0;
+            line-height: 1.6
+        }
+
+        code {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            background: #f0f0f0;
+            padding: 1px 5px;
+            border-radius: 3px;
+            color: #c7254e
+        }
+
+        /* ── Table ── */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 12px 0;
+            font-size: 12px
+        }
+
+        th {
+            background: #0d0d0d;
+            color: #00FFA3;
+            padding: 8px 12px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 11px
+        }
+
+        td {
+            padding: 8px 12px;
+            border-bottom: 1px solid #e8e8e8;
+            color: #333
+        }
+
+        tr:nth-child(even) td {
+            background: #f9f9f9
+        }
+
+        /* ── Flow ── */
+        .flow {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin: 12px 0
+        }
+
+        .flow-step {
+            background: #0d0d0d;
+            color: #fff;
+            border-radius: 6px;
+            padding: 6px 12px;
+            font-size: 11px;
+            font-weight: 600;
+            white-space: nowrap
+        }
+
+        .flow-step.green {
+            background: #00c47a;
+            color: #fff
+        }
+
+        .flow-arrow {
+            color: #aaa;
+            font-size: 16px
+        }
+
+        /* ── Badge ── */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: #e8f8ef;
+            color: #00854f;
+            border: 1px solid #b6f0d0;
+            border-radius: 20px;
+            padding: 3px 10px;
+            font-size: 10px;
+            font-weight: 600
+        }
+
+        .badge-red {
+            background: #fff0f0;
+            color: #c0392b;
+            border-color: #fdc8c8
+        }
+
+        /* ── Stat row ── */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin: 16px 0
+        }
+
+        .stat {
+            text-align: center;
+            padding: 16px;
+            background: #f9f9f9;
+            border: 1px solid #e8e8e8;
+            border-radius: 8px
+        }
+
+        .stat .sv {
+            font-family: 'Playfair Display', serif;
+            font-size: 26px;
+            color: #00c47a;
+            font-weight: 700
+        }
+
+        .stat .sl {
+            font-size: 10px;
+            color: #777;
+            text-transform: uppercase;
+            letter-spacing: .05em;
+            margin-top: 2px
+        }
+
+        /* ── Arch box ── */
+        .arch {
+            background: #0d0d0d;
+            border-radius: 12px;
+            padding: 24px;
+            color: #ccc;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            line-height: 1.9;
+            margin: 12px 0
+        }
+
+        .arch .hl {
+            color: #00FFA3
+        }
+
+        .arch .dim {
+            color: #444
+        }
+
+        /* ── Print button ── */
+        .print-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #00c47a;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 13px;
+            z-index: 999;
+            box-shadow: 0 4px 16px rgba(0, 196, 122, 0.4)
+        }
+
+        .print-btn:hover {
+            background: #009f63
+        }
+
+        /* ── TOC ── */
+        .toc {
+            background: #f9f9f9;
+            border: 1px solid #e8e8e8;
+            border-radius: 10px;
+            padding: 20px 24px;
+            margin-bottom: 40px
+        }
+
+        .toc h3 {
+            margin: 0 0 12px;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: .05em;
+            color: #777
+        }
+
+        .toc ol {
+            padding-left: 20px
+        }
+
+        .toc li {
+            margin-bottom: 4px;
+            font-size: 12px;
+            color: #333
+        }
+
+        .toc a {
+            color: #00854f;
+            text-decoration: none
+        }
+
+        ul.check li {
+            list-style: none;
+            padding-left: 0;
+            margin-bottom: 4px;
+            font-size: 12.5px
+        }
+
+        ul.check li::before {
+            content: '✓ ';
+            color: #00c47a;
+            font-weight: 700
+        }
+
+        ul.cross li::before {
+            content: '✗ ';
+            color: #c0392b;
+            font-weight: 700
+        }
+
+        .section-label {
+            font-size: 10px;
+            font-weight: 700;
+            color: #00c47a;
+            text-transform: uppercase;
+            letter-spacing: .08em;
+            margin-bottom: 4px
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid #e8e8e8;
+            margin: 32px 0
+        }
+
+        .footer {
+            text-align: center;
+            padding: 32px;
+            color: #aaa;
+            font-size: 11px;
+            border-top: 1px solid #e8e8e8;
+            margin-top: 48px
+        }
+    </style>
+</head>
+
+<body>
+
+    <button class="print-btn no-print" onclick="window.print()">⬇ Export PDF</button>
+
+    <!-- ══════════════════════════════════════════════════
+     COVER PAGE
+══════════════════════════════════════════════════ -->
+    <div class="cover">
+        <div class="glow"></div>
+        <div class="cover-badge">🏆 RIFT 2026 · Web3 / Blockchain Open Innovation Track</div>
+        <h1>Proof<span>of</span>Skill<br /><span
+                style="font-size:32px;color:#a0a0a0;font-family:'Inter',sans-serif;font-weight:300">Technical
+                Whitepaper</span></h1>
+        <p class="cover-sub">A decentralized verifiable credential platform that mints non-transferable Soulbound Tokens
+            (SBTs) on Algorand — replacing paper certificates with cryptographic proof of achievement.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+            <span class="cover-badge">Built on Algorand Testnet</span>
+            <span class="cover-badge">AlgoKit 2.x</span>
+            <span class="cover-badge">ARC-4 Smart Contract</span>
+            <span class="cover-badge">React + Vite</span>
+        </div>
+        <div class="cover-meta">
+            <div class="cover-meta-item">
+                <div class="label">Track</div>
+                <div class="val">Open Innovation</div>
+            </div>
+            <div class="cover-meta-item">
+                <div class="label">Blockchain</div>
+                <div class="val">Algorand Testnet</div>
+            </div>
+            <div class="cover-meta-item">
+                <div class="label">Smart Contract</div>
+                <div class="val">ARC-4 (Algorand Python)</div>
+            </div>
+            <div class="cover-meta-item">
+                <div class="label">Date</div>
+                <div class="val">February 2026</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════
+     CONTENT
+══════════════════════════════════════════════════ -->
+    <div class="content">
+
+        <!-- TOC -->
+        <div class="toc">
+            <h3>Table of Contents</h3>
+            <ol>
+                <li><a href="#problem">Problem Statement</a></li>
+                <li><a href="#solution">Solution Overview</a></li>
+                <li><a href="#usecases">10 Real-World Use Cases</a></li>
+                <li><a href="#architecture">System Architecture</a></li>
+                <li><a href="#contract">Smart Contract Deep Dive</a></li>
+                <li><a href="#frontend">Frontend Application</a></li>
+                <li><a href="#scout">AI Skill-Scout Engine</a></li>
+                <li><a href="#flow">End-to-End User Flow</a></li>
+                <li><a href="#tech">Tech Stack</a></li>
+                <li><a href="#submission">Submission Checklist</a></li>
+            </ol>
+        </div>
+
+        <!-- ── 1. PROBLEM ── -->
+        <h2 class="no-break" id="problem"><span class="num">01</span>Problem Statement</h2>
+        <p>Despite living in a digital-first world, academic and professional credentials remain dangerously analog.
+            Three core failures plague the current system:</p>
+        <div class="grid-3" style="margin:16px 0">
+            <div class="card card-red">
+                <div class="section-label">❌ Fraud</div><b>Easy to Fake</b>
+                <p style="margin-top:6px">In 2023, thousands of nursing diplomas were sold for $15,000 each. PDFs can be
+                    edited in minutes. Paper stamps can be forged.</p>
+            </div>
+            <div class="card card-red">
+                <div class="section-label">❌ Fragility</div><b>Easy to Lose</b>
+                <p style="margin-top:6px">University email accounts expire post-graduation, locking graduates out of
+                    their digital certificates forever. No backup.</p>
+            </div>
+            <div class="card card-red">
+                <div class="section-label">❌ Friction</div><b>Slow to Verify</b>
+                <p style="margin-top:6px">Cross-border background checks take 2–4 weeks and cost $100s. Apostille
+                    legalization adds months for international hiring.</p>
+            </div>
+        </div>
+
+        <div class="stats">
+            <div class="stat">
+                <div class="sv">$15K</div>
+                <div class="sl">Per fake nursing diploma</div>
+            </div>
+            <div class="stat">
+                <div class="sv">4 wks</div>
+                <div class="sl">Avg background check</div>
+            </div>
+            <div class="stat">
+                <div class="sv">∞</div>
+                <div class="sl">Lost certs on expired emails</div>
+            </div>
+            <div class="stat">
+                <div class="sv">0</div>
+                <div class="sl">On-chain credential platforms</div>
+            </div>
+        </div>
+
+        <!-- ── 2. SOLUTION ── -->
+        <h2 id="solution"><span class="num">02</span>Solution Overview</h2>
+        <div class="card card-green">
+            <p><b>ProofofSkill</b> replaces fragile paper and PDF credentials with <b>Soulbound Tokens (SBTs)</b> —
+                non-transferable NFTs minted on the Algorand blockchain by an authorized issuer. Each credential is
+                permanently tied to the student's wallet, cryptographically signed, and globally verifiable in under one
+                second — at zero cost.</p>
+        </div>
+        <div class="grid-2">
+            <div>
+                <h3>What is a Soulbound Token?</h3>
+                <p>A Soulbound Token is a non-transferable NFT. Once received, it cannot be sold, gifted, or moved. It
+                    is permanently bound to the recipient's wallet — making it a perfect representation of
+                    <em>earned</em> credentials.</p>
+                <p>On Algorand, SBTs are implemented as Algorand Standard Assets (ASAs) with:</p>
+                <ul class="check" style="margin-left:0">
+                    <li><code>default_frozen = True</code> — asset frozen on creation</li>
+                    <li><code>clawback = contract_address</code> — only contract can move it</li>
+                    <li><code>freeze = contract_address</code> — holder cannot unfreeze</li>
+                    <li><code>total = 1</code> — exactly one unit (NFT)</li>
+                </ul>
+            </div>
+            <div>
+                <h3>Why Algorand?</h3>
+                <ul class="check">
+                    <li>4-second transaction finality</li>
+                    <li>~0.001 ALGO transaction fee (~$0.0002)</li>
+                    <li>ARC-4 smart contract standard (Python)</li>
+                    <li>AlgoKit: scaffold → test → deploy in one command</li>
+                    <li>Pera Wallet: mobile-first UX for students</li>
+                    <li>Global ledger — no geographic trust gaps</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ── 3. USE CASES ── -->
+        <h2 id="usecases"><span class="num">03</span>10 Real-World Use Cases</h2>
+
+        <div class="problem">
+            <div class="pnum">#1 · Credential Fraud Prevention</div>
+            <div class="ptitle">🏥 The Operation Nightingale Scenario</div>
+            <div class="pscenario">"2023: Thousands of fake nursing diplomas sold for $15,000 each via forged PDFs."
+            </div>
+            <div class="psolution">Since SBTs are minted by a verified <b>Authorized Issuer</b> (e.g. Nursing Board's
+                on-chain address), recruiters can see <em>which address issued the credential</em> — instantly
+                distinguishing genuine from forged. <b>Feature: /verify page</b> shows issuer address trust check.</div>
+        </div>
+
+        <div class="problem">
+            <div class="pnum">#2 · Rapid Disaster Relief Deployment</div>
+            <div class="ptitle">🚨 When Every Hour Counts</div>
+            <div class="pscenario">"Crisis hits — NGOs need trauma doctors & structural engineers, but verifying paper
+                certs across borders takes weeks."</div>
+            <div class="psolution">Skill-Scout's <b>Emergency Mode</b> filters the global talent pool for verified
+                medical/engineering SBTs in seconds. <b>Feature: Emergency toggle on /scout page</b> activates red mode,
+                filtering critical skill domains.</div>
+        </div>
+
+        <div class="problem">
+            <div class="pnum">#3 · Combatting "Vibe Coding" & Portfolio Inflation</div>
+            <div class="ptitle">👨‍💻 Prove You Actually Wrote the Code</div>
+            <div class="pscenario">"GenAI tools allow students to 'build' without understanding. Companies can't tell
+                who actually coded vs who just prompted."</div>
+            <div class="psolution">SBTs can include a <b>GitHub Commit Hash</b> in the on-chain note field — linking the
+                credential to specific code contributions. <b>Feature: "Proof of Contribution" field on /mint page.</b>
+            </div>
+        </div>
+
+        <div class="problem">
+            <div class="pnum">#4 · Eliminating Background Check Bottlenecks</div>
+            <div class="ptitle">⚡ From 4 Weeks to 4 Seconds</div>
+            <div class="pscenario">"Standard background checks take 2–4 weeks and cost companies $100–$200 per hire."
+            </div>
+            <div class="psolution">Algorand is a <b>global notary</b>. Any employer enters an Asset ID and receives
+                cryptographic proof of authenticity in &lt;1 second — free. <b>Feature: /verify instant verification
+                    page.</b></div>
+        </div>
+
+        <div class="problem">
+            <div class="pnum">#5 · Micro-Credential Management</div>
+            <div class="ptitle">📁 The Living Resume</div>
+            <div class="pscenario">"Students earn 10+ micro-badges that get buried in LinkedIn's 'Licenses &
+                Certifications' graveyard with no verification."</div>
+            <div class="psolution">All SBTs live as one interoperable collection in the student's Pera Wallet. The
+                <b>Living Resume export button</b> downloads a verifiable JSON containing all on-chain credentials.
+                <b>Feature: /profile page.</b></div>
+        </div>
+
+        <div class="problem">
+            <div class="pnum">#6 · Fair DAO Governance</div>
+            <div class="ptitle">🗳️ No More Ghost Members</div>
+            <div class="pscenario">"Student clubs struggle with ghost members who want the 'Council Member' certificate
+                without doing any actual work."</div>
+            <div class="psolution">SBTs represent governance roles. <b>Voting power is weighted by credential
+                    quality</b> (1st Place = 100 pts, Council Member = 80 pts). Zero-SBT ghost members cannot vote.
+                <b>Feature: DAO Voting Power on /profile.</b></div>
+        </div>
+
+        <div class="problem">
+            <div class="pnum">#7 · Self-Sovereign Identity (SSI)</div>
+            <div class="ptitle">🔑 The Lost Email Problem</div>
+            <div class="pscenario">"Students lose access to university email portals after graduation — losing their
+                digital certificates forever."</div>
+            <div class="psolution">Credentials live in the <b>student's Pera Wallet</b>, not in any university's server.
+                They are forever on Algorand — independent of any institution's IT infrastructure. <b>Feature: SSI
+                    ownership model throughout.</b></div>
+        </div>
+
+        <div class="problem">
+            <div class="pnum">#8 · Sybil Attack Prevention</div>
+            <div class="ptitle">🛡️ One Person, One Identity</div>
+            <div class="pscenario">"In global hackathons, a single person creates multiple accounts to multiply their
+                chances of winning."</div>
+            <div class="psolution">A <b>Reputation Score</b> computed from SBT count and quality flags new zero-history
+                accounts as high Sybil risk. <b>Feature: Reputation Score on /profile</b> (0–100 with tier:
+                Trusted/Established/Verified/New).</div>
+        </div>
+
+        <div class="problem">
+            <div class="pnum">#9 · Seamless Cross-Border Recruitment</div>
+            <div class="ptitle">🌐 No More Apostille Friction</div>
+            <div class="pscenario">"An Indian student applying to a US internship faces months of document legalization
+                (Apostille process)."</div>
+            <div class="psolution">Algorand is a <b>borderless global ledger</b>. The cryptographic signature of an
+                Indian university is trusted exactly as much as a local US one — instant, universal, zero friction.
+                <b>Feature: /verify page.</b></div>
+        </div>
+
+        <div class="problem">
+            <div class="pnum">#10 · Privacy-Preserving Selective Disclosure</div>
+            <div class="ptitle">🔒 Prove Skills Without Revealing Everything</div>
+            <div class="pscenario">"A student needs to prove 'Python Expert' without revealing their full GPA, personal
+                ID, or medical records."</div>
+            <div class="psolution">The SBT architecture is the foundation for <b>Selective Disclosure</b> — a student
+                shares only the specific SBT required for a job application. Phase 2 will add ZK-proof integration.
+                <b>Feature: SSI model on /profile.</b></div>
+        </div>
+
+        <!-- ── 4. ARCHITECTURE ── -->
+        <h2 id="architecture"><span class="num">04</span>System Architecture</h2>
+
+        <div class="arch">
+            <span class="dim">┌────────────────────────────────────────────────────────────────────────┐</span>
+            <span class="dim">│</span> <span class="hl">ProofofSkill System Architecture</span> <span
+                class="dim">│</span>
+            <span class="dim">│</span> <span class="dim">│</span>
+            <span class="dim">│</span> <span class="hl">┌─────────────┐</span> Pera Wallet <span
+                class="hl">┌──────────────────────────────────┐</span> <span class="dim">│</span>
+            <span class="dim">│</span> <span class="hl">│ College │◄──────────────►│ React Frontend (Vite + TS) │</span>
+            <span class="dim">│</span>
+            <span class="dim">│</span> <span class="hl">│ Admin │</span> <span class="hl">│ Landing / Mint / Profile /
+                │</span> <span class="dim">│</span>
+            <span class="dim">│</span> <span class="hl">└──────┬──────┘</span> <span class="hl">│ Verify / SkillScout
+                │</span> <span class="dim">│</span>
+            <span class="dim">│</span> <span class="hl">│</span> ARC-4 ABI call <span
+                class="hl">└──────────────────┬───────────────┘</span> <span class="dim">│</span>
+            <span class="dim">│</span> <span class="hl">▼</span> <span class="hl">│</span> algosdk <span
+                class="dim">│</span>
+            <span class="dim">│</span> <span class="hl">┌──────────────────────┐</span> <span class="hl">▼</span> <span
+                class="dim">│</span>
+            <span class="dim">│</span> <span class="hl">│ CredentialContract │◄─────────────────────────┤</span> <span
+                class="dim">│</span>
+            <span class="dim">│</span> <span class="hl">│ (Algorand AVM ARC-4)│</span> <span class="hl">│</span> <span
+                class="dim">│</span>
+            <span class="dim">│</span> <span class="hl">│ • initialize() │</span> <span
+                class="hl">┌──────┴──────┐</span> <span class="dim">│</span>
+            <span class="dim">│</span> <span class="hl">│ • mint_credential() │</span> <span class="hl">│ AI Skill-
+                │</span> <span class="dim">│</span>
+            <span class="dim">│</span> <span class="hl">│ • revoke() │</span> <span class="hl">│ Scout RAG │</span>
+            <span class="dim">│</span>
+            <span class="dim">│</span> <span class="hl">│ • get_issuer() │</span> <span class="hl">│ Engine │</span>
+            <span class="dim">│</span>
+            <span class="dim">│</span> <span class="hl">└──────────┬───────────┘</span> <span
+                class="hl">└─────────────┘</span> <span class="dim">│</span>
+            <span class="dim">│</span> <span class="hl">│</span> Frozen ASA (SBT) <span class="dim">│</span>
+            <span class="dim">│</span> <span class="hl">▼</span> <span class="dim">│</span>
+            <span class="dim">│</span> <span class="hl">┌──────────────────────┐</span> <span class="dim">│</span>
+            <span class="dim">│</span> <span class="hl">│ Algorand Testnet │</span> ← Global immutable ledger <span
+                class="dim">│</span>
+            <span class="dim">│</span> <span class="hl">│ (Frozen ASA NFTs) │</span> <span class="dim">│</span>
+            <span class="dim">│</span> <span class="hl">└──────────────────────┘</span> <span class="dim">│</span>
+            <span class="dim">└────────────────────────────────────────────────────────────────────────┘</span>
+        </div>
+
+        <h3>Data Flow</h3>
+        <div class="flow">
+            <div class="flow-step">College Admin</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">Pera Wallet</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">ARC-4 Call</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step green">CredentialContract</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">Frozen ASA (SBT)</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step green">Student Wallet</div>
+        </div>
+        <div class="flow">
+            <div class="flow-step">Employer/NGO</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">Enter Asset ID</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step green">Algorand Indexer</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">Issuer Check</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step green">✓ Verified in &lt;1s</div>
+        </div>
+
+        <!-- ── 5. SMART CONTRACT ── -->
+        <h2 id="contract"><span class="num">05</span>Smart Contract Deep Dive</h2>
+
+        <div class="grid-2">
+            <div>
+                <h3>Contract: <code>CredentialContract</code></h3>
+                <p>Written in <b>Algorand Python (ARC-4)</b> using the <code>algopy</code> framework scaffolded by
+                    AlgoKit. Deployed to Algorand Testnet via <code>contracts/deploy.py</code>.</p>
+                <h3>Global State Variables</h3>
+                <table>
+                    <tr>
+                        <th>Variable</th>
+                        <th>Type</th>
+                        <th>Purpose</th>
+                    </tr>
+                    <tr>
+                        <td><code>issuer</code></td>
+                        <td>Address</td>
+                        <td>Only address allowed to mint</td>
+                    </tr>
+                    <tr>
+                        <td><code>credential_count</code></td>
+                        <td>UInt64</td>
+                        <td>Total SBTs minted</td>
+                    </tr>
+                </table>
+            </div>
+            <div>
+                <h3>Methods</h3>
+                <table>
+                    <tr>
+                        <th>Method</th>
+                        <th>Access</th>
+                    </tr>
+                    <tr>
+                        <td><code>initialize(issuer)</code></td>
+                        <td>Create-only</td>
+                    </tr>
+                    <tr>
+                        <td><code>mint_credential(...)</code></td>
+                        <td>Issuer only</td>
+                    </tr>
+                    <tr>
+                        <td><code>revoke_credential()</code></td>
+                        <td>Issuer only</td>
+                    </tr>
+                    <tr>
+                        <td><code>transfer_issuer()</code></td>
+                        <td>Issuer only</td>
+                    </tr>
+                    <tr>
+                        <td><code>get_issuer()</code></td>
+                        <td>Read-only</td>
+                    </tr>
+                    <tr>
+                        <td><code>get_credential_count()</code></td>
+                        <td>Read-only</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <h3>Core: <code>mint_credential()</code></h3>
+        <pre>@arc4.abimethod
+def mint_credential(
+    self,
+    recipient: arc4.Address,
+    credential_name: arc4.String,   # e.g. "RIFT 2026 Winner"
+    skill: arc4.String,             # e.g. "Smart Contracts, TEALScript"
+    rank: arc4.String,              # e.g. "1st Place"
+    event: arc4.String,             # e.g. "RIFT - PWIOI 2026"
+    unit_name: arc4.String,         # e.g. "RIFT26"  (max 8 chars)
+) -> arc4.UInt64:
+    # ① Enforce authorized issuer
+    assert Txn.sender == self.issuer.value.native, "Only issuer can mint"
+
+    # ② Hash metadata for integrity
+    metadata_hash = op.sha256(
+        (credential_name.native + "|" + skill.native + "|" + rank.native).encode()
+    )
+
+    # ③ Inner txn: Create frozen ASA (Soulbound Token)
+    asset_txn = itxn.AssetConfig(
+        total=1,              # NFT: only 1 unit
+        decimals=0,           # indivisible
+        default_frozen=True,  # frozen = non-transferable
+        unit_name=unit_name.native,
+        asset_name=credential_name.native,
+        clawback=Global.current_application_address,  # contract holds clawback
+        freeze=Global.current_application_address,    # contract holds freeze
+        note=b"PoS|" + skill.native.encode() + b"|" + rank.native.encode(),
+        metadata_hash=metadata_hash[:32],
+        fee=Global.min_txn_fee,
+    ).submit()
+
+    # ④ Update counter
+    self.credential_count.value += UInt64(1)
+
+    # ⑤ Transfer SBT to recipient via clawback
+    itxn.AssetTransfer(
+        xfer_asset=asset_txn.created_asset,
+        asset_amount=1,
+        asset_sender=Global.current_application_address,
+        asset_receiver=recipient.native,
+        fee=Global.min_txn_fee,
+    ).submit()
+
+    return arc4.UInt64(asset_txn.created_asset.id)  # returns Asset ID</pre>
+
+        <div class="card card-yellow">
+            <b>🔑 Why This Makes Forgery Impossible</b>
+            <p style="margin-top:6px">The <code>clawback</code> address is the <em>contract itself</em>. Only a
+                transaction signed by the <code>issuer</code> address stored in global state can invoke
+                <code>mint_credential()</code>. The AVM enforces this check at the bytecode level — it cannot be
+                bypassed. A forged credential would require either (a) breaking SHA-256, or (b) controlling the issuer's
+                private key.</p>
+        </div>
+
+        <!-- ── 6. FRONTEND ── -->
+        <h2 id="frontend"><span class="num">06</span>Frontend Application</h2>
+        <p>Built with <b>React 19 + Vite 7 + TypeScript</b>. Uses <code>vite-plugin-node-polyfills</code> to bridge
+            algosdk's Node.js dependencies (Buffer, global, process) to the browser environment.</p>
+
+        <table>
+            <tr>
+                <th>Page</th>
+                <th>Route</th>
+                <th>Purpose</th>
+                <th>Problems Solved</th>
+            </tr>
+            <tr>
+                <td><b>Landing</b></td>
+                <td><code>/</code></td>
+                <td>Hero + 10 use case cards + How It Works</td>
+                <td>All 10</td>
+            </tr>
+            <tr>
+                <td><b>Issue Badge</b></td>
+                <td><code>/mint</code></td>
+                <td>Authorized issuer mints SBTs with optional GitHub commit hash</td>
+                <td>#1, #3, #7</td>
+            </tr>
+            <tr>
+                <td><b>My Credentials</b></td>
+                <td><code>/profile</code></td>
+                <td>Living Resume, Reputation Score, DAO Voting Power, SSI</td>
+                <td>#5, #6, #7, #8</td>
+            </tr>
+            <tr>
+                <td><b>Verify</b></td>
+                <td><code>/verify</code></td>
+                <td>Instant Asset ID verification, issuer trust check, PoC display</td>
+                <td>#1, #3, #4, #9</td>
+            </tr>
+            <tr>
+                <td><b>Skill Scout</b></td>
+                <td><code>/scout</code></td>
+                <td>AI RAG engine + Emergency Mode for disaster relief</td>
+                <td>#2, #10</td>
+            </tr>
+        </table>
+
+        <!-- ── 7. AI SKILL-SCOUT ── -->
+        <h2 id="scout"><span class="num">07</span>AI Skill-Scout Engine</h2>
+        <div class="grid-2">
+            <div>
+                <h3>How It Works</h3>
+                <p>The Skill-Scout is a client-side <b>Retrieval-Augmented Generation (RAG)</b>-style matching engine
+                    implemented in <code>skillScout.ts</code>.</p>
+                <div class="flow" style="flex-direction:column;align-items:flex-start;gap:6px">
+                    <div style="display:flex;align-items:center;gap:8px">
+                        <div class="flow-step">Step 1</div><span style="font-size:12px">Read all SBTs from student's
+                            wallet</span>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:8px">
+                        <div class="flow-step">Step 2</div><span style="font-size:12px">Extract skills, rank, events
+                            from SBT metadata</span>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:8px">
+                        <div class="flow-step">Step 3</div><span style="font-size:12px">Tokenize all text → keyword
+                            sets</span>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:8px">
+                        <div class="flow-step">Step 4</div><span style="font-size:12px">Score each internship via
+                            keyword overlap</span>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:8px">
+                        <div class="flow-step green">Step 5</div><span style="font-size:12px">Apply domain bonuses +
+                            winner bonus (+10 pts)</span>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:8px">
+                        <div class="flow-step green">Step 6</div><span style="font-size:12px">Sort descending by score,
+                            display ranked results</span>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <h3>Scoring Formula</h3>
+                <pre style="font-size:10.5px">score = (
+  keyword_overlap_count × 15    // base
+  + domain_bonus × 20           // domain match
+  + winner_bonus                // +10 if hackathon winner
+)
+score = min(100, score)         // clamped to 100%
+
+// Emergency Mode (Problem #2):
+// Filters for medical + infrastructure domains
+// Re-sorts by score, highlights urgent roles</pre>
+                <h3>Internship Database</h3>
+                <p>12 curated internships across 5 domains in <code>internships.json</code>: Web3/Blockchain, AI/ML,
+                    SWE/FinTech, SWE/Infrastructure, Product/PM.</p>
+            </div>
+        </div>
+
+        <!-- ── 8. USER FLOW ── -->
+        <h2 id="flow"><span class="num">08</span>End-to-End User Flow</h2>
+
+        <h3>Flow A: Issuing a Credential (College Admin)</h3>
+        <div class="flow">
+            <div class="flow-step">Connect Pera Wallet</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">/mint Page</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">Fill Form (+ GitHub hash)</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">Sign tx in Pera</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step green">SBT Minted on Testnet</div>
+        </div>
+
+        <h3>Flow B: Verifying a Credential (Employer / Recruiter)</h3>
+        <div class="flow">
+            <div class="flow-step">Open /verify</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">Enter Asset ID</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">Algorand Indexer query</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step green">Issuer trust score shown</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step green">✓ Verified in &lt;1s</div>
+        </div>
+
+        <h3>Flow C: AI Matching (Student / NGO in Crisis)</h3>
+        <div class="flow">
+            <div class="flow-step">Open /scout</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">[Optional] Toggle Emergency Mode</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">Click "Find Internships"</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step green">12 ranked results with AI reasoning</div>
+        </div>
+
+        <!-- ── 9. TECH STACK ── -->
+        <h2 id="tech"><span class="num">09</span>Tech Stack</h2>
+        <table>
+            <tr>
+                <th>Layer</th>
+                <th>Technology</th>
+                <th>Version</th>
+                <th>Role</th>
+            </tr>
+            <tr>
+                <td>Blockchain</td>
+                <td>Algorand Testnet</td>
+                <td>—</td>
+                <td>Immutable ledger for SBTs</td>
+            </tr>
+            <tr>
+                <td>Dev Framework</td>
+                <td>AlgoKit</td>
+                <td>2.x</td>
+                <td>Scaffold, test, deploy smart contracts</td>
+            </tr>
+            <tr>
+                <td>Smart Contract</td>
+                <td>Algorand Python (ARC-4)</td>
+                <td>2.0+</td>
+                <td>Soulbound Token logic</td>
+            </tr>
+            <tr>
+                <td>Contract SDK</td>
+                <td>algosdk (Python)</td>
+                <td>2.7+</td>
+                <td>Deployment transactions</td>
+            </tr>
+            <tr>
+                <td>Frontend Framework</td>
+                <td>React + Vite</td>
+                <td>19 / 7</td>
+                <td>SPA + blazing hot reload</td>
+            </tr>
+            <tr>
+                <td>Language</td>
+                <td>TypeScript</td>
+                <td>5.x</td>
+                <td>Type-safe frontend</td>
+            </tr>
+            <tr>
+                <td>Wallet</td>
+                <td>@perawallet/connect</td>
+                <td>1.x</td>
+                <td>Mobile-first wallet UX</td>
+            </tr>
+            <tr>
+                <td>Node Polyfills</td>
+                <td>vite-plugin-node-polyfills</td>
+                <td>0.23+</td>
+                <td>algosdk Buffer/global shims</td>
+            </tr>
+            <tr>
+                <td>Notifications</td>
+                <td>react-hot-toast</td>
+                <td>2.x</td>
+                <td>Transaction status toasts</td>
+            </tr>
+            <tr>
+                <td>Icons</td>
+                <td>lucide-react</td>
+                <td>0.4+</td>
+                <td>UI icon set</td>
+            </tr>
+            <tr>
+                <td>Testing</td>
+                <td>pytest + algosdk</td>
+                <td>8.x</td>
+                <td>Unit + LocalNet integration tests</td>
+            </tr>
+        </table>
+
+        <!-- ── 10. SUBMISSION ── -->
+        <h2 id="submission"><span class="num">10</span>Submission Checklist</h2>
+        <div class="grid-2">
+            <div class="card">
+                <h3>✅ Completed</h3>
+                <ul class="check">
+                    <li>Smart contract: ARC-4 Python (<code>credential_contract.py</code>)</li>
+                    <li>AlgoKit project structure (<code>algokit.toml</code>, <code>pyproject.toml</code>)</li>
+                    <li>Deployment script (<code>contracts/deploy.py</code>)</li>
+                    <li>Unit tests (<code>contracts/test_contract.py</code> — 6/6 pass)</li>
+                    <li>Frontend: 5 pages, fully functional</li>
+                    <li>Pera Wallet integration</li>
+                    <li>AI Skill-Scout with Emergency Mode</li>
+                    <li>README.md with all 10 required sections</li>
+                    <li>Submission checklist script</li>
+                </ul>
+            </div>
+            <div class="card card-yellow">
+                <h3>⏳ Action Required</h3>
+                <ol style="padding-left:18px;font-size:12.5px;color:#333">
+                    <li style="margin-bottom:6px">Fund testnet wallet → <a
+                            href="https://bank.testnet.algorand.network">bank.testnet.algorand.network</a></li>
+                    <li style="margin-bottom:6px">Set <code>DEPLOYER_MNEMONIC</code> env var</li>
+                    <li style="margin-bottom:6px">Run <code>python contracts/deploy.py</code> → get App ID</li>
+                    <li style="margin-bottom:6px">Paste App ID into <code>frontend/.env</code> as
+                        <code>VITE_APP_ID</code></li>
+                    <li style="margin-bottom:6px">Deploy to Vercel → get Live URL</li>
+                    <li style="margin-bottom:6px">Record 2–3 min LinkedIn video (tag @RIFT-PWIOI)</li>
+                    <li>Update README with App ID + Live URL + Video URL</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="card card-green" style="margin-top:16px">
+            <b>Evaluation Criteria Mapping</b>
+            <table style="margin-top:8px">
+                <tr>
+                    <th>Criterion</th>
+                    <th>How We Address It</th>
+                </tr>
+                <tr>
+                    <td>Problem Clarity</td>
+                    <td>10 specific documented real-world failures with stats (e.g. $15K fake diplomas, 4-week checks)
+                    </td>
+                </tr>
+                <tr>
+                    <td>Solution Accuracy</td>
+                    <td>ARC-4 SBT with frozen ASA + clawback; issuer assertion at AVM bytecode level</td>
+                </tr>
+                <tr>
+                    <td>Technical Depth</td>
+                    <td>Inner transactions, metadata hash, AlgoKit deploy pipeline, 6 pytest tests</td>
+                </tr>
+                <tr>
+                    <td>Innovation</td>
+                    <td>Emergency Mode, Proof of Contribution, Reputation Score, DAO Voting Power, Living Resume</td>
+                </tr>
+                <tr>
+                    <td>Presentation</td>
+                    <td>5-page dark glass UI, 10-use-case landing, interactive verify + scout features</td>
+                </tr>
+            </table>
+        </div>
+
+        <hr />
+        <div class="footer">
+            ProofofSkill · RIFT - PWIOI 2026 · Powered by Algorand ⚡ · Built with AlgoKit<br />
+            <a href="https://testnet.algoexplorer.io" style="color:#00854f">AlgoExplorer Testnet</a> ·
+            <a href="https://developer.algorand.org/algokit/" style="color:#00854f">AlgoKit Docs</a> ·
+            <a href="https://www.linkedin.com/company/rift-pwioi/" style="color:#00854f">RIFT LinkedIn</a>
+        </div>
+    </div>
+
+</body>
+
+</html>

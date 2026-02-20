@@ -1,0 +1,18 @@
+# Python dependencies for ProofofSkill smart contract
+# Install with: pip install -r requirements.txt
+
+# Algorand SDK
+algosdk>=2.7.0
+
+# AlgoKit utils (ARC-4 ABI, atomic transaction composer helpers)
+algokit-utils>=3.0.0
+
+# Algorand Python contract framework (ARC-4 / AVM)
+algorand-python>=2.0.0
+
+# Environment variable loading
+python-dotenv>=1.0.0
+
+# Testing
+pytest>=8.0.0
+pytest-asyncio>=0.23.0
